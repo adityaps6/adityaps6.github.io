@@ -11,10 +11,10 @@ description: >-
   and AI/LLM security evaluation. Carnegie Mellon MS-ITIS. Hack The Box Pro Hacker.
 
 # ─── Contact ───────────────────────────────────────────────────────────
-# TODO(aditya): replace with the address you want shown publicly.
-# This is the ONLY place it is defined — change it here and it updates
-# across the whole site (hero, contact section, footer, security.txt, JSON-LD).
-email: REPLACE-ME@example.com
+# Public contact address. This is the ONLY place it is defined — change it
+# here and it updates across the whole site (contact section, footer,
+# security.txt, résumé page, JSON-LD).
+email: adityapsipec@gmail.com
 
 social:
   github:    adityaps6

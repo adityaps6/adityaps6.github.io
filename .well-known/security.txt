@@ -1,4 +1,10 @@
-# If you find a security issue in this site, please report it.
-Contact: https://github.com/adityaps6
+---
+---
+# Security contact for adityaps6.github.io
+# https://www.rfc-editor.org/rfc/rfc9116
+
+Contact: mailto:{{ site.email }}
+Contact: {{ site.social.github_url }}
+Expires: {{ 'now' | date: '%Y' | plus: 1 }}-01-01T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://adityaps6.github.io/.well-known/security.txt
+Canonical: {{ '/.well-known/security.txt' | absolute_url }}
