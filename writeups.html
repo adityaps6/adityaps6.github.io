@@ -1,0 +1,39 @@
+---
+layout: default
+title: Writeups
+permalink: /writeups/
+description: >-
+  Technical writeups on offensive security, binary exploitation and detection
+  engineering by Aditya Sudhansu.
+---
+<section class="section">
+  <div class="wrap">
+    <h1 class="page__title">Writeups</h1>
+    <p class="section__lede">
+      Machine walkthroughs, exploitation notes and detection engineering. Retired
+      and published targets only — nothing active, nothing under embargo.
+    </p>
+
+    {%- assign live = site.writeups | where_exp: "w", "w.draft != true" | sort: "date" | reverse -%}
+    {%- if live.size > 0 %}
+    <ul class="wu-list wu-list--full">
+      {%- for w in live %}
+      <li class="wu">
+        <a class="wu__link" href="{{ w.url | relative_url }}">
+          <p class="wu__meta mono dim">
+            <time datetime="{{ w.date | date_to_xmlschema }}">{{ w.date | date: "%d %b %Y" }}</time>
+            {% if w.category %}<span class="sep">·</span>{{ w.category }}{% endif %}
+            {% if w.difficulty %}<span class="sep">·</span>{{ w.difficulty }}{% endif %}
+          </p>
+          <h2 class="wu__title">{{ w.title }}</h2>
+          <p class="wu__summary">{{ w.summary }}</p>
+          {%- if w.tags %}<ul class="tags">{% for t in w.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>{%- endif %}
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="empty mono dim">No published writeups yet — the first few are in progress.</p>
+    {%- endif %}
+  </div>
+</section>

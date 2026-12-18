@@ -1,0 +1,227 @@
+---
+layout: default
+---
+{%- assign p = site.data.profile -%}
+
+<!-- ░░ HERO ░░ -->
+<section class="hero">
+  <div class="wrap hero__inner">
+    <p class="hero__eyebrow mono">
+      <span class="status-dot" aria-hidden="true"></span>
+      {{ site.location }} <span class="sep">·</span> open to security engineering roles
+    </p>
+
+    <h1 class="hero__name">{{ p.name }}</h1>
+    <p class="hero__role mono">
+      {{ p.role }} <span class="accent">·</span> {{ p.focus }}
+    </p>
+    <p class="hero__headline">{{ p.headline }}</p>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#projects">See the work</a>
+      <a class="btn" href="{{ '/writeups/' | relative_url }}">Read writeups</a>
+      <a class="btn btn--ghost" href="{{ '/resume/' | relative_url }}">Résumé</a>
+    </div>
+
+    <ul class="hero__links mono">
+      <li><a href="{{ site.social.github_url }}" rel="me noopener">github/adityaps6</a></li>
+      <li><a href="{{ site.social.linkedin_url }}" rel="me noopener">linkedin/aditya-sudhansu</a></li>
+      <li><a href="{{ site.social.htb_url }}" rel="me noopener">htb/{{ site.social.htb_id }}</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ░░ STATS ░░ -->
+<section class="stats" aria-label="Key results">
+  <div class="wrap">
+    <div class="stats__grid">
+    {%- for s in site.data.stats %}
+    <div class="stat">
+      <p class="stat__value mono">{{ s.value }}</p>
+      <p class="stat__label">{{ s.label }}</p>
+      <p class="stat__note">{{ s.note }}</p>
+    </div>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ░░ PILLARS + ABOUT ░░ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <h2 class="section__title"><span class="mono accent">01</span> What I do</h2>
+
+    <div class="pillars">
+      {%- for pl in p.pillars %}
+      <article class="pillar pillar--{{ pl.key }}">
+        <p class="pillar__label mono">{{ pl.label }}</p>
+        <h3 class="pillar__title">{{ pl.title }}</h3>
+        <p class="pillar__body">{{ pl.body }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+
+    <div class="about">
+      {%- for para in p.about %}<p>{{ para }}</p>{%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ░░ EXPERIENCE ░░ -->
+<section class="section section--alt" id="work">
+  <div class="wrap">
+    <h2 class="section__title"><span class="mono accent">02</span> Experience</h2>
+
+    <ol class="timeline">
+      {%- for job in site.data.experience %}
+      <li class="tl">
+        <div class="tl__marker" aria-hidden="true"><span class="tl__dot {% if job.current %}tl__dot--live{% endif %}"></span></div>
+        <div class="tl__body">
+          <header class="tl__head">
+            <h3 class="tl__role">{{ job.role }}</h3>
+            <p class="tl__co">{{ job.company }}</p>
+            <p class="tl__when mono dim">
+              {{ job.start }} – {{ job.end }}<span class="sep">·</span>{{ job.location }}
+            </p>
+          </header>
+          <p class="tl__summary">{{ job.summary }}</p>
+          <ul class="tl__points">
+            {%- for pt in job.points %}<li>{{ pt }}</li>{%- endfor %}
+          </ul>
+          <ul class="tags">
+            {%- for t in job.tags %}<li class="tag">{{ t }}</li>{%- endfor %}
+          </ul>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- ░░ PROJECTS ░░ -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <h2 class="section__title"><span class="mono accent">03</span> Security research &amp; projects</h2>
+    <p class="section__lede">The things I have actually built and broken.</p>
+
+    <div class="cards">
+      {%- for pr in site.data.projects %}
+      <article class="card {% if pr.featured %}card--feature{% endif %}">
+        <header class="card__head">
+          <p class="card__kind mono">{{ pr.kind }}<span class="sep">·</span>{{ pr.period }}</p>
+          <h3 class="card__title">{{ pr.name }}</h3>
+        </header>
+        <p class="card__blurb">{{ pr.blurb }}</p>
+        <ul class="card__points">
+          {%- for pt in pr.points %}<li>{{ pt }}</li>{%- endfor %}
+        </ul>
+        {%- if pr.outcome %}
+        <p class="card__outcome">{{ pr.outcome }}</p>
+        {%- endif %}
+        <ul class="tags">{% for t in pr.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
+        {%- if pr.links.size > 0 %}
+        <footer class="card__links">
+          {%- for l in pr.links %}<a href="{{ l.url }}" rel="noopener">{{ l.label }} <span aria-hidden="true">↗</span></a>{%- endfor %}
+        </footer>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ░░ WRITEUPS ░░ -->
+<section class="section section--alt" id="writeups">
+  <div class="wrap">
+    <h2 class="section__title"><span class="mono accent">04</span> Latest writeups</h2>
+
+    {%- assign live = site.writeups | where_exp: "w", "w.draft != true" | sort: "date" | reverse -%}
+    {%- if live.size > 0 %}
+    <ul class="wu-list">
+      {%- for w in live limit: 3 %}
+      <li class="wu">
+        <a class="wu__link" href="{{ w.url | relative_url }}">
+          <p class="wu__meta mono dim">
+            <time datetime="{{ w.date | date_to_xmlschema }}">{{ w.date | date: "%d %b %Y" }}</time>
+            {% if w.category %}<span class="sep">·</span>{{ w.category }}{% endif %}
+          </p>
+          <h3 class="wu__title">{{ w.title }}</h3>
+          <p class="wu__summary">{{ w.summary }}</p>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="section__more"><a href="{{ '/writeups/' | relative_url }}">All writeups →</a></p>
+    {%- else %}
+    <p class="empty mono dim">No published writeups yet.</p>
+    {%- endif %}
+  </div>
+</section>
+
+<!-- ░░ SKILLS ░░ -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <h2 class="section__title"><span class="mono accent">05</span> Skills</h2>
+    <div class="skills">
+      {%- for g in site.data.skills %}
+      <div class="skillgroup">
+        <h3 class="skillgroup__name mono">{{ g.group }}</h3>
+        <ul class="tags tags--lg">{% for i in g.items %}<li class="tag">{{ i }}</li>{% endfor %}</ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ░░ CREDENTIALS ░░ -->
+<section class="section section--alt" id="credentials">
+  <div class="wrap">
+    <h2 class="section__title"><span class="mono accent">06</span> Education &amp; certifications</h2>
+    <div class="creds">
+      <div class="creds__col">
+        {%- for e in site.data.credentials.education %}
+        <article class="edu">
+          <h3 class="edu__school">{{ e.school }}</h3>
+          <p class="edu__degree">{{ e.degree }}</p>
+          <p class="edu__when mono dim">{{ e.period }}<span class="sep">·</span>{{ e.location }}</p>
+          {%- if e.detail != "" %}<p class="edu__detail">{{ e.detail }}</p>{%- endif %}
+          {%- if e.coursework.size > 0 %}
+          <ul class="tags">{% for c in e.coursework %}<li class="tag">{{ c }}</li>{% endfor %}</ul>
+          {%- endif %}
+        </article>
+        {%- endfor %}
+      </div>
+      <div class="creds__col">
+        <ul class="certs">
+          {%- for c in site.data.credentials.certifications %}
+          <li class="cert cert--{{ c.status }}">
+            <span class="cert__name">{{ c.name }}</span>
+            <span class="cert__issuer dim">{{ c.issuer }}</span>
+            <span class="cert__badge mono">
+              {%- if c.status == 'in-progress' -%}in progress
+              {%- elsif c.status == 'training' -%}training
+              {%- else -%}{{ c.year }}{%- endif -%}
+            </span>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ CONTACT ░░ -->
+<section class="section contact" id="contact">
+  <div class="wrap contact__inner">
+    <h2 class="section__title"><span class="mono accent">07</span> Get in touch</h2>
+    <p class="contact__lede">
+      Open to security engineering and offensive security roles. The fastest way to
+      reach me is email.
+    </p>
+    <div class="contact__actions">
+      <a class="btn btn--primary" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a class="btn" href="{{ site.social.linkedin_url }}" rel="me noopener">LinkedIn</a>
+      <a class="btn btn--ghost" href="{{ site.social.github_url }}" rel="me noopener">GitHub</a>
+    </div>
+  </div>
+</section>

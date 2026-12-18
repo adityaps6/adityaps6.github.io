@@ -1,0 +1,4 @@
+# If you find a security issue in this site, please report it.
+Contact: https://github.com/adityaps6
+Preferred-Languages: en
+Canonical: https://adityaps6.github.io/.well-known/security.txt

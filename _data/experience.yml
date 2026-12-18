@@ -1,0 +1,75 @@
+- company:  Micro1 AI
+  role:     SecOps AI Trainer
+  location: Delhi, India
+  start:    Apr 2026
+  end:      Present
+  current:  true
+  summary: >-
+    Adversarial security evaluation of frontier language models.
+  points:
+    - Design adversarial security evaluation tasks for frontier LLMs, targeting
+      compound vulnerability classes including prompt injection, cross-site
+      scripting and command injection.
+    - Apply iterative post-mortem methodology to identify model-specific
+      behavioural fingerprints and refine task difficulty calibration across
+      evaluation series.
+    - Design rubric and reward specifications that translate security correctness
+      into quantifiable signals for AI capability evaluation.
+  tags: [Prompt injection, XSS, Command injection, LLM evaluation, Rubric design]
+
+- company:  picoCTF
+  role:     Research Assistant
+  location: Remote
+  start:    Jun 2025
+  end:      Present
+  current:  true
+  summary: >-
+    Pre-release validation of security challenges across web, pwn and forensics.
+  points:
+    - Validated 50+ cybersecurity challenges across web security, binary
+      exploitation and digital forensics by reproducing attack paths, testing
+      exploitability and identifying implementation weaknesses.
+    - Improved challenge quality by 70% by evaluating difficulty, clarity and
+      exploitability, and returning structured recommendations before release.
+  tags: [Web security, Binary exploitation, Forensics, Challenge QA]
+
+- company:  Post Road Foundation
+  role:     Security Engineer Intern Lead
+  location: Mountain View, CA
+  start:    Aug 2024
+  end:      Dec 2024
+  current:  false
+  summary: >-
+    Penetration testing and attack simulation against the TESS platform.
+  points:
+    - Reduced TESS web attack-surface exposure by identifying and mitigating 4+
+      vulnerabilities through targeted penetration testing.
+    - Improved incident-response readiness with 6+ custom exploit simulations that
+      reproduced advanced attack scenarios and exposed defensive gaps.
+  tags: [Penetration testing, Web security, Exploit simulation, Purple team]
+
+- company:  Tata Consultancy Services
+  role:     Security Operations Analyst
+  location: Delhi, India
+  start:    Aug 2020
+  end:      Oct 2022
+  current:  false
+  summary: >-
+    L2 detection and incident response for a top-four U.S. financial institution,
+    in a 24/7 SOC.
+  points:
+    - Contained 700+ phishing, impersonation, scam and endpoint-based threats by
+      investigating suspicious emails, URLs, attachments, processes and alerts,
+      correlating IOCs across endpoint and network telemetry, and driving
+      remediation as an L2 analyst.
+    - Improved analyst efficiency by 60% by building incident-response playbooks
+      and scripts that standardised triage, reduced manual work and protected SLA
+      performance.
+    - Reduced false positives by 30% by mapping IOCs and attacker TTPs to MITRE
+      ATT&CK and refining Splunk and IDS/IPS detections.
+    - Reduced brand-infringement exposure by investigating abusive content,
+      documenting evidence and supporting takedown and enforcement actions with
+      external vendors.
+    - Supported on-call response for high-severity incidents during off-hours,
+      driving remediation with technical and non-technical stakeholders.
+  tags: [Splunk, TheHive SOAR, MITRE ATT&CK, IDS/IPS, Sysmon, Incident response]

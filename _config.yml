@@ -1,0 +1,71 @@
+# ─── Site ──────────────────────────────────────────────────────────────
+title:    Aditya Sudhansu
+tagline:  Security Engineer · Offensive Security
+url:      https://adityaps6.github.io
+baseurl:  ""
+lang:     en
+timezone: Asia/Kolkata
+
+description: >-
+  Security engineer working across enterprise SOC defence, offensive security
+  and AI/LLM security evaluation. Carnegie Mellon MS-ITIS. Hack The Box Pro Hacker.
+
+# ─── Contact ───────────────────────────────────────────────────────────
+# TODO(aditya): replace with the address you want shown publicly.
+# This is the ONLY place it is defined — change it here and it updates
+# across the whole site (hero, contact section, footer, security.txt, JSON-LD).
+email: REPLACE-ME@example.com
+
+social:
+  github:    adityaps6
+  linkedin:  aditya-sudhansu
+  htb_id:    "374118"
+  htb_url:   https://app.hackthebox.com/profile/374118
+  github_url: https://github.com/adityaps6
+  linkedin_url: https://www.linkedin.com/in/aditya-sudhansu
+
+location: Delhi, India
+
+# ─── Build ─────────────────────────────────────────────────────────────
+collections:
+  writeups:
+    output: true
+    permalink: /writeups/:name/
+
+defaults:
+  - scope:  { path: "", type: writeups }
+    values: { layout: writeup }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+feed:
+  collections:
+    writeups:
+      path: /writeups/feed.xml
+
+# No gem theme: every layout and include in this repo is hand-written.
+theme: null
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block: { line_numbers: false }
+
+sass:
+  style: compressed
+
+include:
+  - .well-known
+
+exclude:
+  - setup
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .jekyll-cache
