@@ -117,6 +117,44 @@
     });
   }
 
+  /* ---- Project detail overlay ------------------------------------------ */
+  var dlg = document.getElementById('project-dialog');
+  if (dlg) {
+    var dlgBody = dlg.querySelector('[data-dialog-body]');
+    var opener = null;
+
+    document.querySelectorAll('[data-open-project]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var tpl = document.querySelector('[data-project-detail="' + btn.getAttribute('data-open-project') + '"]');
+        if (!tpl) return;
+        dlgBody.replaceChildren(tpl.content.cloneNode(true));
+        dlgBody.scrollTop = 0;
+        opener = btn;
+        // showModal gives the focus trap, Escape handling and inertness of
+        // the rest of the page without any of it being written by hand.
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        else dlg.setAttribute('open', '');
+      });
+    });
+
+    dlg.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close-dialog]')) { dlg.close(); return; }
+      // Hit-test against the dialog box: comparing e.target to the dialog
+      // is unreliable, and detail === 0 means the event came from the
+      // keyboard, where there is no pointer position to test.
+      if (e.detail === 0) return;
+      var r = dlg.getBoundingClientRect();
+      var inside = e.clientX >= r.left && e.clientX <= r.right &&
+                   e.clientY >= r.top  && e.clientY <= r.bottom;
+      if (!inside) dlg.close();
+    });
+
+    dlg.addEventListener('close', function () {
+      dlgBody.replaceChildren();
+      if (opener) { opener.focus(); opener = null; }
+    });
+  }
+
   /* ---- Copy buttons on code blocks ------------------------------------- */
   var pres = document.querySelectorAll('.prose pre');
   Array.prototype.forEach.call(pres, function (pre) {

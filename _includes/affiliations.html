@@ -1,0 +1,27 @@
+{%- comment -%}
+  Affiliation strip. Renders the official mark when assets/img/logos/<logo>
+  is set, otherwise a monogram tile. Both variants share one layout so the
+  row stays visually even either way.
+{%- endcomment -%}
+<section class="affil" aria-label="Where I have worked and studied">
+  <div class="wrap">
+    <ul class="affil__row">
+      {%- for a in site.data.affiliations %}
+      <li class="affil__item">
+        <a class="affil__link" href="{{ a.href }}" title="{{ a.name }}: {{ a.what }}">
+          <span class="affil__mark">
+            {%- if a.logo != "" -%}
+              <img src="{{ '/assets/img/logos/' | append: a.logo | relative_url }}"
+                   alt="" width="22" height="22" loading="lazy" decoding="async">
+            {%- else -%}
+              <span class="affil__mono" aria-hidden="true">{{ a.monogram }}</span>
+            {%- endif -%}
+          </span>
+          <span class="affil__name">{{ a.short }}</span>
+          <span class="sr-only">: {{ a.what }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

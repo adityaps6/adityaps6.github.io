@@ -52,3 +52,19 @@ about:
     Today I design adversarial security evaluations for frontier language models.
     The SOC instinct transfers well. You are still looking for the input that
     makes a system behave in a way its designers did not intend.
+
+# Shown in the panel beside the hero copy, so the headline column does not
+# leave half the page empty.
+highlights:
+  - label: Currently
+    value: SecOps AI Trainer
+    note:  Micro1 AI
+  - label: Studying
+    value: MS Information Security
+    note:  Carnegie Mellon University
+  - label: Certified
+    value: Certified in Cybersecurity
+    note:  ISC2
+  - label: Hack The Box
+    value: Pro Hacker, rank 688
+    note:  Season 9 global

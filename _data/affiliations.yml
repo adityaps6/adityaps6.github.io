@@ -1,0 +1,71 @@
+# Organisations shown in the strip under the hero. Each links to the work
+# done there.
+#
+# `logo:` is the filename in assets/img/logos/. Three official marks ship
+# here (Tata Consultancy Services, Hack The Box, ISC2), taken from the
+# simple-icons package and recoloured to currentColor so one asset serves
+# both themes.
+#
+# The rest fall back to a monogram plus the organisation name, because this
+# build environment cannot reach cmu.edu, picoctf.org, micro1.ai or
+# amazon.com to fetch their official artwork.
+#
+# TO ADD AN OFFICIAL LOGO: drop a monochrome SVG into assets/img/logos/ and
+# put its filename in `logo:` below. Nothing else needs changing. Prefer an
+# SVG whose shapes use fill="currentColor" so it themes correctly.
+
+- name:     Carnegie Mellon University
+  short:    Carnegie Mellon
+  monogram: CMU
+  logo:     ""
+  href:     "#education"
+  what:     MS in Information Security, Teaching Assistant
+
+- name:     Tata Consultancy Services
+  short:    TCS
+  monogram: TCS
+  logo:     tcs.svg
+  href:     "#job-tata-consultancy-services"
+  what:     Security Operations Analyst, L2
+
+- name:     Micro1
+  short:    Micro1
+  monogram: M1
+  logo:     ""
+  href:     "#job-micro1-ai"
+  what:     SecOps AI Trainer
+
+- name:     picoCTF
+  short:    picoCTF
+  monogram: PC
+  logo:     ""
+  href:     "#job-picoctf"
+  what:     Research Assistant
+
+- name:     Post Road Foundation
+  short:    Post Road
+  monogram: PR
+  logo:     ""
+  href:     "#job-post-road-foundation"
+  what:     Security Engineer Intern Lead
+
+- name:     Amazon
+  short:    Amazon
+  monogram: A
+  logo:     ""
+  href:     "#project-ctf"
+  what:     AppSec CTF 2025 competitor
+
+- name:     Hack The Box
+  short:    Hack The Box
+  monogram: HTB
+  logo:     hackthebox.svg
+  href:     "#project-htb"
+  what:     Pro Hacker, global rank 688
+
+- name:     ISC2
+  short:    ISC2
+  monogram: IS
+  logo:     isc2.svg
+  href:     "#education"
+  what:     Certified in Cybersecurity

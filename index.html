@@ -6,31 +6,47 @@ layout: default
 <!-- Hero -->
 <section class="hero">
   <div class="wrap hero__inner">
-    <p class="hero__eyebrow">
-      <span class="status-dot" aria-hidden="true"></span>
-      {{ site.location }}
-      <span class="hero__divider" aria-hidden="true"></span>
-      {{ p.availability }}
-    </p>
+    <div class="hero__main">
+      <p class="hero__eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        {{ site.location }}
+        <span class="hero__divider" aria-hidden="true"></span>
+        {{ p.availability }}
+      </p>
 
-    <h1 class="hero__name">{{ p.name }}</h1>
-    <p class="hero__role">{{ p.role }}, {{ p.focus }}</p>
-    <p class="hero__headline">{{ p.headline }}</p>
+      <h1 class="hero__name">{{ p.name }}</h1>
+      <p class="hero__role">{{ p.role }}, {{ p.focus }}</p>
+      <p class="hero__headline">{{ p.headline }}</p>
 
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="#projects">View projects</a>
-      <a class="btn" href="{{ '/writeups/' | relative_url }}">Read writeups</a>
-      <a class="btn btn--ghost" href="{{ '/resume/' | relative_url }}">Resume</a>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects">View projects</a>
+        <a class="btn" href="{{ '/writeups/' | relative_url }}">Read writeups</a>
+        <a class="btn btn--ghost" href="{{ '/resume/' | relative_url }}">Resume</a>
+      </div>
+
+      <ul class="hero__links">
+        <li><a href="{{ site.social.github_url }}" rel="me noopener">GitHub</a></li>
+        <li><a href="{{ site.social.linkedin_url }}" rel="me noopener">LinkedIn</a></li>
+        <li><a href="{{ site.social.htb_url }}" rel="me noopener">Hack The Box</a></li>
+        <li><a href="mailto:{{ site.email }}">Email</a></li>
+      </ul>
     </div>
 
-    <ul class="hero__links">
-      <li><a href="{{ site.social.github_url }}" rel="me noopener">GitHub</a></li>
-      <li><a href="{{ site.social.linkedin_url }}" rel="me noopener">LinkedIn</a></li>
-      <li><a href="{{ site.social.htb_url }}" rel="me noopener">Hack The Box</a></li>
-      <li><a href="mailto:{{ site.email }}">Email</a></li>
-    </ul>
+    <aside class="hero__panel" aria-label="At a glance">
+      <p class="hero__panel-h">At a glance</p>
+      <dl class="glance">
+        {%- for h in site.data.profile.highlights %}
+        <div class="glance__row">
+          <dt class="glance__k">{{ h.label }}</dt>
+          <dd class="glance__v">{{ h.value }}<span class="glance__n">{{ h.note }}</span></dd>
+        </div>
+        {%- endfor %}
+      </dl>
+    </aside>
   </div>
 </section>
+
+{% include affiliations.html %}
 
 <!-- Results -->
 <section class="stats" aria-label="Key results">
@@ -80,7 +96,7 @@ layout: default
 
     <ol class="timeline">
       {%- for job in site.data.experience %}
-      <li class="tl">
+      <li class="tl" id="job-{{ job.company | slugify }}">
         <div class="tl__marker" aria-hidden="true">
           <span class="tl__dot {% if job.current %}tl__dot--live{% endif %}"></span>
         </div>
@@ -127,27 +143,44 @@ layout: default
 
     <div class="cards" data-filter-target>
       {%- for pr in site.data.projects %}
-      <article class="card" data-category="{{ pr.category }}">
+      <article class="card" id="project-{{ pr.slug }}" data-category="{{ pr.category }}">
         <header class="card__head">
           <p class="card__kind">{{ pr.kind }}<span class="card__period">{{ pr.period }}</span></p>
           <h3 class="card__title">{{ pr.name }}</h3>
         </header>
         <p class="card__blurb">{{ pr.blurb }}</p>
-        <ul class="bullets bullets--tight">
-          {%- for pt in pr.points %}<li>{{ pt }}</li>{%- endfor %}
-        </ul>
         {%- if pr.outcome %}<p class="card__outcome">{{ pr.outcome }}</p>{%- endif %}
-        <ul class="tags">{% for t in pr.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
-        {%- if pr.links.size > 0 %}
-        <footer class="card__links">
+        <ul class="tags">{% for t in pr.tags limit: 4 %}<li class="tag">{{ t }}</li>{% endfor %}
+          {%- if pr.tags.size > 4 %}<li class="tag tag--more">+{{ pr.tags.size | minus: 4 }}</li>{%- endif %}
+        </ul>
+        <footer class="card__foot">
+          <button class="card__open" type="button" data-open-project="{{ pr.slug }}">Details</button>
           {%- for l in pr.links %}<a class="exlink" href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{%- endfor %}
         </footer>
-        {%- endif %}
+
+        <template data-project-detail="{{ pr.slug }}">
+          <p class="dlg__kind">{{ pr.kind }}<span class="card__period">{{ pr.period }}</span></p>
+          <h3 class="dlg__title">{{ pr.name }}</h3>
+          <p class="dlg__blurb">{{ pr.blurb }}</p>
+          <ul class="bullets">{% for pt in pr.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+          {%- if pr.outcome %}<p class="card__outcome">{{ pr.outcome }}</p>{%- endif %}
+          <ul class="tags">{% for t in pr.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
+          {%- if pr.links.size > 0 %}
+          <p class="dlg__links">{% for l in pr.links %}<a class="exlink" href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endfor %}</p>
+          {%- endif %}
+        </template>
       </article>
       {%- endfor %}
     </div>
     <p class="filter__empty" data-filter-empty hidden>No projects in this area.</p>
   </div>
+
+  <dialog class="dlg" id="project-dialog" aria-labelledby="dlg-heading">
+    <button class="dlg__close" type="button" data-close-dialog aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="dlg__body" id="dlg-heading" data-dialog-body></div>
+  </dialog>
 </section>
 
 <!-- Writeups -->
