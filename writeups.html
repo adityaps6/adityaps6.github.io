@@ -8,11 +8,13 @@ description: >-
 ---
 <section class="section">
   <div class="wrap">
-    <h1 class="page__title">Writeups</h1>
-    <p class="section__lede">
-      Machine walkthroughs, exploitation notes and detection engineering. Retired
-      and published targets only — nothing active, nothing under embargo.
-    </p>
+    <header class="section__head">
+      <h1 class="page__title">Writeups</h1>
+      <p class="section__lede">
+        Machine walkthroughs, exploitation notes and detection engineering.
+        Retired and published targets only.
+      </p>
+    </header>
 
     {%- assign live = site.writeups | where_exp: "w", "w.draft != true" | sort: "date" | reverse -%}
     {%- if live.size > 0 %}
@@ -20,20 +22,21 @@ description: >-
       {%- for w in live %}
       <li class="wu">
         <a class="wu__link" href="{{ w.url | relative_url }}">
-          <p class="wu__meta mono dim">
+          <p class="wu__meta">
             <time datetime="{{ w.date | date_to_xmlschema }}">{{ w.date | date: "%d %b %Y" }}</time>
-            {% if w.category %}<span class="sep">·</span>{{ w.category }}{% endif %}
-            {% if w.difficulty %}<span class="sep">·</span>{{ w.difficulty }}{% endif %}
+            {% if w.category %}<span class="wu__cat">{{ w.category }}</span>{% endif %}
+            {% if w.difficulty %}<span class="wu__cat">{{ w.difficulty }}</span>{% endif %}
           </p>
           <h2 class="wu__title">{{ w.title }}</h2>
           <p class="wu__summary">{{ w.summary }}</p>
           {%- if w.tags %}<ul class="tags">{% for t in w.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>{%- endif %}
+          <span class="wu__more">Read writeup</span>
         </a>
       </li>
       {%- endfor %}
     </ul>
     {%- else %}
-    <p class="empty mono dim">No published writeups yet — the first few are in progress.</p>
+    <p class="empty">No published writeups yet.</p>
     {%- endif %}
   </div>
 </section>

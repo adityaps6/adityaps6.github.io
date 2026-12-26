@@ -4,18 +4,18 @@ date: 2026-12-18
 category: Machine walkthrough
 platform: Hack The Box
 difficulty: Medium
-draft: true          # ← set to false (or delete the line) to publish
+draft: true          #  set to false (or delete the line) to publish
 summary: >-
   One or two sentences: what the chain was, end to end. Readers decide from this
   whether to keep going.
 tags: [HTB, Linux, Enumeration, Privilege escalation]
 ---
 
-<!-- ───────────────────────────────────────────────────────────────
-     BEFORE YOU PUBLISH — CHECK THE MACHINE IS RETIRED.
+<!-- ------------------------------------------------------------
+     BEFORE YOU PUBLISH. CHECK THE MACHINE IS RETIRED.
      Hack The Box prohibits writeups for active machines.
      Active = the writeup comes down and the account takes the hit.
-     ─────────────────────────────────────────────────────────────── -->
+     ------------------------------------------------------------ -->
 
 ## Overview
 
@@ -28,7 +28,7 @@ vulnerability class so a reader scanning for "SSTI" or "Kerberoasting" finds it.
 nmap -sC -sV -oA scans/<name> <ip>
 ```
 
-Paste the trimmed output — ports, versions, anything unusual. Cut the noise.
+Paste the trimmed output. ports, versions, anything unusual. Cut the noise.
 
 **What stood out:** the one or two things that shaped your next move, and why.
 
@@ -58,12 +58,12 @@ How you went from the foothold user to root or SYSTEM.
 
 ## Root
 
-Confirm access. **Do not paste flag values** — they are per-user and posting them
+Confirm access. **Do not paste flag values**. they are per-user and posting them
 helps nobody.
 
 ## What I took from it
 
 Two or three sentences. The technique worth remembering, or the misconfiguration
-pattern that will show up again. If there is a defensive angle — what detection
-would have caught this — say it. Almost nobody does, and it is the thing that
+pattern that will show up again. If there is a defensive angle. what detection
+would have caught this. say it. Almost nobody does, and it is the thing that
 makes a security engineer look like a security engineer rather than a hobbyist.

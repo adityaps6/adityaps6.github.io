@@ -1,14 +1,23 @@
 <footer class="footer">
   <div class="wrap footer__inner">
-    <p class="footer__sig">
-      <span class="mono dim">$</span> built by hand — no theme, no trackers, no third-party requests.
-    </p>
-    <ul class="footer__links">
-      <li><a href="{{ site.social.github_url }}" rel="me noopener">GitHub</a></li>
-      <li><a href="{{ site.social.linkedin_url }}" rel="me noopener">LinkedIn</a></li>
-      <li><a href="{{ site.social.htb_url }}" rel="me noopener">Hack The Box</a></li>
-      <li><a href="mailto:{{ site.email }}">Email</a></li>
-    </ul>
-    <p class="footer__copy mono dim">© {{ site.time | date: '%Y' }} {{ site.title }}</p>
+    <div class="footer__brand">
+      <p class="footer__name">{{ site.data.profile.name }}</p>
+      <p class="footer__role">{{ site.data.profile.role }}, {{ site.data.profile.focus }}</p>
+    </div>
+
+    <nav class="footer__nav" aria-label="Footer">
+      <ul>
+        <li><a href="{{ site.social.github_url }}" rel="me noopener">GitHub</a></li>
+        <li><a href="{{ site.social.linkedin_url }}" rel="me noopener">LinkedIn</a></li>
+        <li><a href="{{ site.social.htb_url }}" rel="me noopener">Hack The Box</a></li>
+        <li><a href="mailto:{{ site.email }}">Email</a></li>
+      </ul>
+    </nav>
+
+    <p class="footer__copy">Copyright {{ site.time | date: '%Y' }} {{ site.data.profile.name }}</p>
   </div>
 </footer>
+
+<button class="to-top" type="button" data-to-top aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>

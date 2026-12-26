@@ -2,19 +2,25 @@
 layout: default
 ---
 <article class="wrap prose writeup">
-  <nav class="crumb"><a href="{{ '/writeups/' | relative_url }}">← All writeups</a></nav>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a class="backlink" href="{{ '/writeups/' | relative_url }}">All writeups</a>
+  </nav>
 
   <header class="writeup__head">
-    {% if page.category %}<p class="eyebrow mono">{{ page.category }}</p>{% endif %}
+    {% if page.category %}<p class="eyebrow">{{ page.category }}</p>{% endif %}
     <h1>{{ page.title }}</h1>
-    <p class="writeup__meta mono dim">
+    <p class="writeup__meta">
       {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time>{% endif %}
-      {% if page.difficulty %}<span class="sep">·</span>{{ page.difficulty }}{% endif %}
-      {% if page.platform %}<span class="sep">·</span>{{ page.platform }}{% endif %}
+      {% if page.difficulty %}<span class="wu__cat">{{ page.difficulty }}</span>{% endif %}
+      {% if page.platform %}<span class="wu__cat">{{ page.platform }}</span>{% endif %}
     </p>
     {% if page.tags %}<ul class="tags">{% for t in page.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>{% endif %}
     {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
   </header>
 
   {{ content }}
+
+  <footer class="writeup__foot">
+    <a class="backlink" href="{{ '/writeups/' | relative_url }}">All writeups</a>
+  </footer>
 </article>

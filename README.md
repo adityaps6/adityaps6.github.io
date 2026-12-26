@@ -1,6 +1,6 @@
 # adityaps6.github.io
 
-Source for [adityaps6.github.io](https://adityaps6.github.io) — my security
+Source for [adityaps6.github.io](https://adityaps6.github.io). my security
 portfolio. Jekyll, built natively by GitHub Pages, with a hand-written theme
 (no gem theme, no framework, no third-party requests).
 
@@ -51,7 +51,7 @@ Then open `http://127.0.0.1:4000`.
 
 ## Notes
 
-- `setup/` is excluded from the build — it holds the profile README and
+- `setup/` is excluded from the build. it holds the profile README and
   maintenance scripts.
 - The site ships a strict `Content-Security-Policy` and loads no external
   resources. If you add an embed or a font, the CSP in `_includes/head.html`

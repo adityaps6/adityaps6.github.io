@@ -1,4 +1,3 @@
-# Headline evidence. Each one maps to a line on the resume.
 - value: "700+"
   label: Threats contained
   note:  Phishing, impersonation and endpoint threats as L2
@@ -7,7 +6,7 @@
   note:  Through IR playbooks and triage automation
 - value: "30%"
   label: False positives cut
-  note:  By mapping TTPs to MITRE ATT&CK and tuning detections
+  note:  Mapping TTPs to MITRE ATT&CK and tuning detections
 - value: "#688"
   label: HTB global rank
   note:  Hack The Box Season 9
@@ -15,5 +14,5 @@
   label: Challenges validated
   note:  Security challenges reviewed for picoCTF
 - value: "30+"
-  label: Binex challenges
-  note:  Memory-safety and secure-coding exploitation
+  label: Binary exploitation
+  note:  Memory-safety and secure-coding challenges

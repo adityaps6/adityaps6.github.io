@@ -4,8 +4,7 @@
   start:    Apr 2026
   end:      Present
   current:  true
-  summary: >-
-    Adversarial security evaluation of frontier language models.
+  summary:  Adversarial security evaluation of frontier language models.
   points:
     - Design adversarial security evaluation tasks for frontier LLMs, targeting
       compound vulnerability classes including prompt injection, cross-site
@@ -23,8 +22,7 @@
   start:    Jun 2025
   end:      Present
   current:  true
-  summary: >-
-    Pre-release validation of security challenges across web, pwn and forensics.
+  summary:  Pre-release validation of security challenges across web, pwn and forensics.
   points:
     - Validated 50+ cybersecurity challenges across web security, binary
       exploitation and digital forensics by reproducing attack paths, testing
@@ -39,13 +37,12 @@
   start:    Aug 2024
   end:      Dec 2024
   current:  false
-  summary: >-
-    Penetration testing and attack simulation against the TESS platform.
+  summary:  Penetration testing and attack simulation against the TESS platform.
   points:
     - Reduced TESS web attack-surface exposure by identifying and mitigating 4+
       vulnerabilities through targeted penetration testing.
-    - Improved incident-response readiness with 6+ custom exploit simulations that
-      reproduced advanced attack scenarios and exposed defensive gaps.
+    - Improved incident-response readiness with 6+ custom exploit simulations
+      that reproduced advanced attack scenarios and exposed defensive gaps.
   tags: [Penetration testing, Web security, Exploit simulation, Purple team]
 
 - company:  Tata Consultancy Services
@@ -55,7 +52,7 @@
   end:      Oct 2022
   current:  false
   summary: >-
-    L2 detection and incident response for a top-four U.S. financial institution,
+    L2 detection and incident response for a top-four U.S. financial institution
     in a 24/7 SOC.
   points:
     - Contained 700+ phishing, impersonation, scam and endpoint-based threats by
@@ -68,7 +65,7 @@
     - Reduced false positives by 30% by mapping IOCs and attacker TTPs to MITRE
       ATT&CK and refining Splunk and IDS/IPS detections.
     - Reduced brand-infringement exposure by investigating abusive content,
-      documenting evidence and supporting takedown and enforcement actions with
+      documenting evidence, and supporting takedown and enforcement actions with
       external vendors.
     - Supported on-call response for high-severity incidents during off-hours,
       driving remediation with technical and non-technical stakeholders.

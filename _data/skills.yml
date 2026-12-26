@@ -1,14 +1,14 @@
 - group: Security Operations
   items: [Alert triage, Incident response, Threat hunting, Detection engineering,
-          IOC/TTP analysis, MITRE ATT&CK, On-call response]
+          IOC and TTP analysis, MITRE ATT&CK, On-call response]
 - group: Offensive Security
   items: [Web application pentesting, Network pentesting, Email security testing,
           Binary exploitation, Fuzzing, Privilege escalation, Exploit development]
-- group: Platforms &amp; Tools
+- group: Platforms and Tools
   items: [Splunk, TheHive SOAR, IDS/IPS, Sysmon, Nmap, Wireshark, Burp Suite,
           Metasploit, ffuf, Git]
 - group: Application Security
-  items: [OWASP Top 10, Secure code review, DNS, HTTP/HTTPS, TCP/IP,
+  items: [OWASP Top 10, Secure code review, DNS, HTTP and HTTPS, TCP/IP,
           Prompt injection, Threat modelling]
 - group: Programming
   items: [Python, C, C++, Bash]

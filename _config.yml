@@ -1,6 +1,6 @@
-# ─── Site ──────────────────────────────────────────────────────────────
+# --- Site ------------------------------------------------------------
 title:    Aditya Sudhansu
-tagline:  Security Engineer · Offensive Security
+tagline:  Security Engineer, Offensive Security
 url:      https://adityaps6.github.io
 baseurl:  ""
 lang:     en
@@ -10,10 +10,10 @@ description: >-
   Security engineer working across enterprise SOC defence, offensive security
   and AI/LLM security evaluation. Carnegie Mellon MS-ITIS. Hack The Box Pro Hacker.
 
-# ─── Contact ───────────────────────────────────────────────────────────
-# Public contact address. This is the ONLY place it is defined — change it
+# --- Contact -----------------------------------------------------------
+# Public contact address. This is the ONLY place it is defined. Change it
 # here and it updates across the whole site (contact section, footer,
-# security.txt, résumé page, JSON-LD).
+# security.txt, resume page, JSON-LD).
 email: adityapsipec@gmail.com
 
 social:
@@ -26,7 +26,7 @@ social:
 
 location: Delhi, India
 
-# ─── Build ─────────────────────────────────────────────────────────────
+# --- Build ------------------------------------------------------------
 collections:
   writeups:
     output: true
@@ -52,6 +52,14 @@ theme: null
 markdown: kramdown
 kramdown:
   input: GFM
+  # Keep punctuation plain ASCII: no curly quotes, no em dashes.
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  typographic_symbols:
+    hellip: "..."
+    mdash: "-"
+    ndash: "-"
+    laquo: "<<"
+    raquo: ">>"
   syntax_highlighter: rouge
   syntax_highlighter_opts:
     block: { line_numbers: false }

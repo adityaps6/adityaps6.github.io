@@ -1,40 +1,44 @@
-- name:     Recon &amp; Exploitation Toolkit
+# `category` drives the filter buttons on the projects section.
+- name:     Recon and Exploitation Toolkit
   slug:     toolkit
   kind:     Tooling
+  category: tooling
   featured: true
   period:   2025
   blurb: >-
     Three Python tools that automate the repetitive half of an engagement:
-    reconnaissance chaining, CVE-to-PoC discovery, and exploitation assistance.
+    reconnaissance chaining, CVE to proof-of-concept discovery, and
+    exploitation triage.
   points:
-    - "<code>recon.py</code> — chains Nmap service detection into targeted web,
-      SMB, SNMP and FTP enumeration modules, running them in parallel and writing
+    - "<code>recon.py</code> chains Nmap service detection into targeted web, SMB,
+      SNMP and FTP enumeration modules, running them in parallel and writing
       organised output per target."
-    - "<code>explr.py</code> — CVE exploit and PoC finder that searches GitHub and
-      grep.app across multiple languages in parallel, then emits structured JSON
-      plus readable hit summaries."
-    - "<code>pwny.py</code> — ranks CVEs by severity, remote/local and auth
-      requirement, fills exploit templates with target details, and runs quick
-      injection probes for XSS, SQLi, LFI, RFI and command injection."
+    - "<code>explr.py</code> is a CVE exploit and PoC finder that searches GitHub
+      and grep.app across multiple languages in parallel, then emits structured
+      JSON plus readable hit summaries."
+    - "<code>pwny.py</code> ranks CVEs by severity, remote or local reach, and
+      authentication requirement, fills exploit templates with target details,
+      and runs quick injection probes."
   outcome: Improved reconnaissance and enumeration efficiency by 50%.
   tags: [Python, Nmap, ffuf, Automation, CVE research]
   links:
-    - { label: Source, url: "https://github.com/adityaps6/tool_kit" }
+    - { label: View source, url: "https://github.com/adityaps6/tool_kit" }
 
-- name:     Hack The Box — Pro Hacker
+- name:     Hack The Box Pro Hacker
   slug:     htb
   kind:     Offensive security
+  category: offensive
   featured: false
-  period:   Apr 2025 – Present
+  period:   Since Apr 2025
   blurb: >-
-    Pro Hacker rank, and global rank 688 in Season 9, working vulnerable Linux and
-    Windows targets end to end.
+    Pro Hacker rank and global rank 688 in Season 9, working vulnerable Linux
+    and Windows targets end to end.
   points:
     - Compromise targets through public CVEs, security misconfigurations and
       custom-developed exploits.
-    - Full chain each time — reconnaissance, service enumeration, foothold,
-      lateral movement and privilege escalation.
-    - Built the reusable recon toolkit above out of the patterns that kept
+    - Run the full chain each time, covering reconnaissance, service enumeration,
+      foothold, lateral movement and privilege escalation.
+    - Built the reusable recon toolkit above from the patterns that kept
       repeating across machines.
   outcome: Global rank 688, Hack The Box Season 9.
   tags: [Linux, Windows, Privilege escalation, Active Directory, CVE exploitation]
@@ -44,65 +48,69 @@
 - name:     Adversarial LLM Security Evaluation
   slug:     llm-eval
   kind:     AI security
+  category: ai
   featured: false
-  period:   2026 – Present
+  period:   Since 2026
   blurb: >-
     Building security evaluations that measure whether a frontier model can be
     pushed into producing or permitting exploitable behaviour.
   points:
-    - Target compound vulnerability classes rather than single-shot prompts —
-      prompt injection chained into XSS and command injection.
+    - Target compound vulnerability classes rather than single-shot prompts,
+      chaining prompt injection into XSS and command injection.
     - Use iterative post-mortems to map model-specific behavioural fingerprints
       and calibrate task difficulty across an evaluation series.
-    - Translate "is this answer actually secure?" into rubric and reward
-      specifications that produce a quantifiable signal.
-  outcome: Methods work; specifics withheld under confidentiality.
+    - Translate security correctness into rubric and reward specifications that
+      produce a quantifiable signal.
+  outcome: Methods shown here; specifics withheld under confidentiality.
   tags: [Prompt injection, LLM red teaming, Evaluation design, AppSec]
   links: []
 
 - name:     CTF Competition Record
   slug:     ctf
   kind:     Competition
+  category: competition
   featured: false
-  period:   Jul 2025 – Oct 2025
+  period:   Jul 2025 to Oct 2025
   blurb: >-
     Competed in Amazon AppSec CTF 2025, Hack The Box Holmes CTF, and the
     month-long Huntress CTF.
   points:
     - Solved challenges across AI security, web application security, reverse
       engineering, cryptography, forensics and binary exploitation.
-    - The month-long Huntress format in particular rewards sustained
-      investigation rather than single-session puzzle solving.
+    - The month-long Huntress format rewards sustained investigation rather than
+      single-session puzzle solving.
   outcome: Breadth across six challenge domains.
   tags: [AI security, Web, Reverse engineering, Cryptography, Forensics, Pwn]
   links: []
 
-- name:     Binary Exploitation &amp; C Fuzzing
+- name:     Binary Exploitation and C Fuzzing
   slug:     binex
   kind:     Research
-  period:   Aug 2024 – Dec 2024
+  category: research
+  period:   Aug 2024 to Dec 2024
   featured: false
   blurb: >-
-    Memory-safety work from Carnegie Mellon's System and Software Security course,
-    where I later became a Secure Coding TA.
+    Memory-safety work from Carnegie Mellon's System and Software Security
+    course, where I later became a Secure Coding TA.
   points:
     - Completed 30+ secure-coding and binary-exploitation challenges, diagnosing
       format-string vulnerabilities, heap overflows, memory leaks and other
       memory-safety failures.
     - Fuzzed C programs to reproduce crashes, isolate the underlying weakness and
       identify corrective action.
-  outcome: 30+ challenges completed; TA for Secure Coding the following term.
+  outcome: 30+ challenges completed, followed by a TA role for Secure Coding.
   tags: [C, Heap exploitation, Format strings, Fuzzing, Secure coding]
   links: []
 
 - name:     Offensive Security Knowledge Base
   slug:     kb
   kind:     Reference
+  category: tooling
   featured: false
   period:   Ongoing
   blurb: >-
-    My working notes on enumeration, privilege escalation, reverse shells and web
-    exploitation — the commands I actually reach for.
+    My working notes on enumeration, privilege escalation, reverse shells and
+    web exploitation, covering the commands I actually reach for.
   points:
     - Linux privilege escalation methodology, from SUID discovery through cron,
       PATH and NFS misconfiguration.
@@ -111,22 +119,24 @@
   outcome: Reference used across HTB machines and engagements.
   tags: [Privilege escalation, Enumeration, Reverse shells, Methodology]
   links:
-    - { label: Source, url: "https://github.com/adityaps6/Offensive_Security" }
+    - { label: View source, url: "https://github.com/adityaps6/Offensive_Security" }
 
 - name:     picoCTF Challenge Validation
   slug:     picoctf
   kind:     Research
+  category: research
   featured: false
-  period:   Jun 2025 – Present
+  period:   Since Jun 2025
   blurb: >-
-    Pre-release QA on security challenges — reproducing the intended attack path
+    Pre-release QA on security challenges, reproducing the intended attack path
     and hunting for the unintended ones.
   points:
     - Validated 50+ challenges across web security, binary exploitation and
       digital forensics.
     - Tested exploitability, identified implementation weaknesses and flagged
       unintended solution paths before release.
-    - Returned structured recommendations on difficulty, clarity and exploitability.
+    - Returned structured recommendations on difficulty, clarity and
+      exploitability.
   outcome: Challenge quality improved by 70%.
   tags: [Web, Pwn, Forensics, QA, Exploit reproduction]
   links: []

@@ -15,7 +15,7 @@ take twenty minutes of reading go last.
 
 This is the sequence I run when a foothold drops me on a Linux box.
 
-## 1. `sudo -l` — always first
+## 1. `sudo -l`, always first
 
 ```bash
 sudo -l
@@ -34,7 +34,7 @@ cat /etc/passwd | grep -v nologin
 ```
 
 Group membership matters more than people expect. `docker`, `lxd`, `disk` and
-`adm` are all effectively root by a slightly longer path — membership in any of
+`adm` are all effectively root by a slightly longer path. Membership in any of
 them is the finding.
 
 ## 3. SUID and capabilities
@@ -50,7 +50,7 @@ and `cap_setuid` on a Python or Perl binary is an instant win.
 
 Compare the SUID list against a stock installation of the same distribution.
 Standard binaries (`passwd`, `mount`, `su`) are noise. It is the one that does
-not belong — a custom binary, something in `/opt`, an unusual interpreter — that
+not belong, such as a custom binary, something in `/opt` or an unusual interpreter, that
 is worth your attention.
 
 ## 4. Writable things that root touches
@@ -82,7 +82,7 @@ sudo -u root env 2>/dev/null
 
 If a root-executed script calls `tar` rather than `/bin/tar`, and you control a
 directory earlier in `PATH`, you control what `tar` means. This pairs directly
-with the cron findings above — neither is usually exploitable alone, and together
+with the cron findings above. Neither is usually exploitable alone, and together
 they often are.
 
 ## 6. Credentials lying around
@@ -106,7 +106,7 @@ application config is frequently also a system account password.
 Last, because they take longer to evaluate:
 
 ```bash
-# NFS exports — no_root_squash is the one you want
+# NFS exports, where no_root_squash is the one you want
 cat /etc/exports
 
 # Kernel and distribution version
@@ -120,7 +120,7 @@ ss -tulpn
 ```
 
 `no_root_squash` in `/etc/exports` means a file you create as root on your own
-machine stays root-owned on the target — mount the share, drop a SUID binary,
+machine stays root-owned on the target. Mount the share, drop a SUID binary,
 execute it locally.
 
 Internal-only listening services deserve more attention than they usually get.
@@ -135,7 +135,7 @@ causes real damage. Exhaust the misconfigurations first.
 ## The actual point
 
 Every item above is a misconfiguration rather than a vulnerability. Nothing here
-requires an unpatched kernel or a CVE — it requires somebody to have made a
+requires an unpatched kernel or a CVE. It requires somebody to have made a
 reasonable-looking decision with an unreasonable consequence. A cron job calling
 a script in a writable directory is not a bug in cron.
 

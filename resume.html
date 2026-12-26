@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Résumé
+title: Resume
 permalink: /resume/
-description: Résumé of Aditya Sudhansu — Security Engineer, Offensive Security.
+description: Resume of Aditya Sudhansu, Security Engineer, Offensive Security.
 ---
 {%- assign p = site.data.profile -%}
 <section class="section resume">
@@ -10,45 +10,46 @@ description: Résumé of Aditya Sudhansu — Security Engineer, Offensive Securi
     <header class="resume__head">
       <div>
         <h1 class="page__title">{{ p.name }}</h1>
-        <p class="resume__role mono">{{ p.role }} · {{ p.focus }}</p>
-        <p class="resume__contact mono dim">
-          {{ site.location }} <span class="sep">·</span>
-          <a href="mailto:{{ site.email }}">{{ site.email }}</a> <span class="sep">·</span>
-          <a href="{{ site.social.linkedin_url }}" rel="me noopener">linkedin/aditya-sudhansu</a> <span class="sep">·</span>
-          <a href="{{ site.social.github_url }}" rel="me noopener">github/adityaps6</a>
-        </p>
+        <p class="resume__role">{{ p.role }}, {{ p.focus }}</p>
+        <ul class="resume__contact">
+          <li>{{ site.location }}</li>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li><a href="{{ site.social.linkedin_url }}" rel="me noopener">LinkedIn</a></li>
+          <li><a href="{{ site.social.github_url }}" rel="me noopener">GitHub</a></li>
+          <li><a href="{{ site.social.htb_url }}" rel="me noopener">Hack The Box</a></li>
+        </ul>
       </div>
-      <button class="btn btn--primary no-print" type="button" data-print>Download PDF</button>
+      <button class="btn btn--primary no-print" type="button" data-print>Save as PDF</button>
     </header>
 
-    <p class="resume__hint no-print mono dim">
-      Tip: “Download PDF” opens your browser’s print dialog — choose “Save as PDF”.
-      The layout is print-styled, so it comes out clean.
+    <p class="resume__hint no-print">
+      Save as PDF opens your browser print dialog. This page is print-styled, so
+      the output is clean.
     </p>
 
     <section class="resume__block">
       <h2>Summary</h2>
-      <p>{{ p.about[0] }}</p>
+      <p>{{ p.headline }}</p>
     </section>
 
     <section class="resume__block">
       <h2>Experience</h2>
       {%- for job in site.data.experience %}
       <article class="resume__job">
-        <h3>{{ job.role }} — {{ job.company }}</h3>
-        <p class="mono dim">{{ job.start }} – {{ job.end }} · {{ job.location }}</p>
-        <ul>{% for pt in job.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+        <h3>{{ job.role }}, {{ job.company }}</h3>
+        <p class="resume__meta">{{ job.start }} to {{ job.end }}<span class="resume__loc">{{ job.location }}</span></p>
+        <ul class="bullets">{% for pt in job.points %}<li>{{ pt }}</li>{% endfor %}</ul>
       </article>
       {%- endfor %}
     </section>
 
     <section class="resume__block">
-      <h2>Security research &amp; projects</h2>
+      <h2>Projects and research</h2>
       {%- for pr in site.data.projects %}
       <article class="resume__job">
         <h3>{{ pr.name }}</h3>
-        <p class="mono dim">{{ pr.kind }} · {{ pr.period }}</p>
-        <ul>{% for pt in pr.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+        <p class="resume__meta">{{ pr.kind }}<span class="resume__loc">{{ pr.period }}</span></p>
+        <ul class="bullets">{% for pt in pr.points %}<li>{{ pt }}</li>{% endfor %}</ul>
       </article>
       {%- endfor %}
     </section>
@@ -57,8 +58,8 @@ description: Résumé of Aditya Sudhansu — Security Engineer, Offensive Securi
       <h2>Education</h2>
       {%- for e in site.data.credentials.education %}
       <article class="resume__job">
-        <h3>{{ e.school }} — {{ e.degree }}</h3>
-        <p class="mono dim">{{ e.period }} · {{ e.location }}</p>
+        <h3>{{ e.school }}, {{ e.degree }}</h3>
+        <p class="resume__meta">{{ e.period }}<span class="resume__loc">{{ e.location }}</span></p>
         {%- if e.detail != "" %}<p>{{ e.detail }}</p>{%- endif %}
         {%- if e.coursework.size > 0 %}<p class="dim">Coursework: {{ e.coursework | join: ", " }}</p>{%- endif %}
       </article>
@@ -74,11 +75,11 @@ description: Résumé of Aditya Sudhansu — Security Engineer, Offensive Securi
 
     <section class="resume__block">
       <h2>Certifications</h2>
-      <p>
-        {%- for c in site.data.credentials.certifications -%}
-        {{ c.name }} ({{ c.issuer }}{% if c.status == 'in-progress' %}, in progress{% elsif c.year != "" %}, {{ c.year }}{% endif %}){% unless forloop.last %} · {% endunless %}
-        {%- endfor -%}
-      </p>
+      <ul class="bullets">
+        {%- for c in site.data.credentials.certifications %}
+        <li>{{ c.name }}, {{ c.issuer }}{% if c.status == 'in-progress' %} (in progress){% elsif c.year != "" %} ({{ c.year }}){% endif %}</li>
+        {%- endfor %}
+      </ul>
     </section>
   </div>
 </section>

@@ -1,51 +1,54 @@
 name:     Aditya Sudhansu
 role:     Security Engineer
 focus:    Offensive Security
+availability: Open to security engineering roles
+
 headline: >-
-  I work on both sides of the fight — I ran L2 detection and incident response
-  for a top-four U.S. financial institution, and I break systems for a living now.
+  I spent four years running detection and incident response for a top-four
+  U.S. financial institution. Today I work the other side: penetration testing,
+  exploit development, and adversarial evaluation of AI systems.
+
 summary_short: >-
   Security engineer spanning enterprise SOC defence, offensive security, and
   adversarial AI evaluation.
 
-# The three-way positioning that the whole site ladders up to.
 pillars:
   - key: defend
     label: Defend
     title: Enterprise SOC
     body: >-
-      Four years of L2 detection and incident response in a 24/7 environment —
-      phishing, endpoint threats, IOC correlation, and detection tuning at the
+      Four years of L2 detection and incident response in a 24/7 environment.
+      Phishing, endpoint threats, IOC correlation, and detection tuning at the
       scale of a top-four U.S. financial institution.
   - key: attack
     label: Attack
     title: Offensive Security
     body: >-
       Hack The Box Pro Hacker, global rank 688 in Season 9. Penetration testing,
-      binary exploitation, custom exploit development, and a recon toolkit I
-      wrote and use.
+      binary exploitation, custom exploit development, and a reconnaissance
+      toolkit I wrote and use daily.
   - key: ai
     label: AI Security
     title: Adversarial ML
     body: >-
-      Designing adversarial security evaluations for frontier language models —
-      prompt injection, XSS and command injection chains — and translating
-      security correctness into measurable signals.
+      Designing adversarial security evaluations for frontier language models,
+      covering prompt injection, cross-site scripting and command injection
+      chains, and turning security correctness into measurable signals.
 
 about:
   - >-
-    I started in a 24/7 security operations centre, working alerts as an L2 analyst
-    for a top-four U.S. financial institution. That is where I learned the part of
-    security that does not show up in write-ups: triage under time pressure, the
-    cost of a false positive, and the fact that detection quality is an engineering
-    problem rather than a tooling one.
+    I started in a 24/7 security operations centre, working alerts as an L2
+    analyst for a top-four U.S. financial institution. That is where I learned
+    the part of security that does not show up in writeups: triage under time
+    pressure, the real cost of a false positive, and the fact that detection
+    quality is an engineering problem rather than a tooling one.
   - >-
-    I went to Carnegie Mellon for an MS in Information Security to go deeper on the
-    offensive side — application security, secure coding, binary exploitation and
-    forensics — and ended up teaching Secure Coding as a TA. Since then I have been
-    doing penetration testing, validating CTF challenges for picoCTF, and climbing
-    Hack The Box.
+    I went to Carnegie Mellon for a master's in information security to go deeper
+    on the offensive side, covering application security, secure coding, binary
+    exploitation and forensics. I ended up teaching Secure Coding as a TA. Since
+    then I have been doing penetration testing, validating CTF challenges for
+    picoCTF, and climbing Hack The Box.
   - >-
-    Right now I design adversarial security evaluations for frontier language models.
-    It turns out the SOC instinct transfers well: you are still looking for the input
-    that makes a system behave in a way its designers did not intend.
+    Today I design adversarial security evaluations for frontier language models.
+    The SOC instinct transfers well. You are still looking for the input that
+    makes a system behave in a way its designers did not intend.
